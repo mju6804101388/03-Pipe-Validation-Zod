@@ -9,8 +9,8 @@ import { equipments } from './equipments.data.js';
 let EquipmentsService = class EquipmentsService {
     items = equipments.map((item) => ({ ...item }));
     nextId = 11;
-    findAll(type, status, page, limit) {
-        const filtered = this.items.filter((item) => (!type || item.type === type) && (!status || item.status === status));
+    findAll(category, page, limit) {
+        const filtered = this.items.filter((item) => !category || item.category === category);
         const start = (page - 1) * limit;
         return {
             data: filtered.slice(start, start + limit),

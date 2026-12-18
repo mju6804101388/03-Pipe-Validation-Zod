@@ -2,7 +2,7 @@ import type { Equipment } from './equipments.data.js';
 export declare class EquipmentsService {
     private readonly items;
     private nextId;
-    findAll(type: string | undefined, status: string | undefined, page: number, limit: number): {
+    findAll(category: string | undefined, page: number, limit: number): {
         data: Equipment[];
         meta: {
             page: number;

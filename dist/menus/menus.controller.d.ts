@@ -1,10 +1,9 @@
 import { MenusService } from './menus.service.js';
-import type { CreateMenuDto } from './dto/create-menu.dto.js';
-import type { UpdateMenuDto } from './dto/update-menu.dto.js';
+import { type CreateMenuInput, type QueryMenusInput, type SearchMenusInput, type UpdateMenuInput } from './schemas/menus.schema.js';
 export declare class MenusController {
     private readonly service;
     constructor(service: MenusService);
-    findAll(shop?: string, maxPriceText?: string, pageText?: string, limitText?: string): {
+    findAll(query: QueryMenusInput): {
         data: import("./menus.data.js").Menu[];
         meta: {
             page: number;
@@ -13,12 +12,11 @@ export declare class MenusController {
             totalPages: number;
         };
     };
-    search(q?: string): {
+    search(query: SearchMenusInput): {
         data: import("./menus.data.js").Menu[];
     };
     findOne(id: number): import("./menus.data.js").Menu;
-    create(body: CreateMenuDto): import("./menus.data.js").Menu;
-    update(id: number, body: UpdateMenuDto): import("./menus.data.js").Menu;
+    create(body: CreateMenuInput): import("./menus.data.js").Menu;
+    update(id: number, body: UpdateMenuInput): import("./menus.data.js").Menu;
     remove(id: number): void;
-    private validate;
 }

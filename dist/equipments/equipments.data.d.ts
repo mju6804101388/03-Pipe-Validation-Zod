@@ -3,7 +3,7 @@ export type EquipmentStatus = 'available' | 'borrowed' | 'repair';
 export type Equipment = {
     id: number;
     name: string;
-    type: EquipmentType;
+    category: EquipmentType;
     status: EquipmentStatus;
     pricePerDay: number;
     year: number;

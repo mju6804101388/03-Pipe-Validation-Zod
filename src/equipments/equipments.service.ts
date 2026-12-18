@@ -7,15 +7,9 @@ export class EquipmentsService {
   private readonly items: Equipment[] = equipments.map((item) => ({ ...item }));
   private nextId = 11;
 
-  findAll(
-    type: string | undefined,
-    status: string | undefined,
-    page: number,
-    limit: number,
-  ) {
+  findAll(category: string | undefined, page: number, limit: number) {
     const filtered = this.items.filter(
-      (item) =>
-        (!type || item.type === type) && (!status || item.status === status),
+      (item) => !category || item.category === category,
     );
     const start = (page - 1) * limit;
     return {

@@ -9,8 +9,8 @@ import { menus } from './menus.data.js';
 let MenusService = class MenusService {
     items = menus.map((item) => ({ ...item }));
     nextId = 11;
-    findAll(shop, maxPrice, page, limit) {
-        const filtered = this.items.filter((item) => (!shop || item.shop === shop) &&
+    findAll(category, maxPrice, page, limit) {
+        const filtered = this.items.filter((item) => (!category || item.category === category) &&
             (maxPrice === undefined || item.price <= maxPrice));
         const start = (page - 1) * limit;
         return {

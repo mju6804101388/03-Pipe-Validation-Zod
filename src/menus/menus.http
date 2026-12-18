@@ -3,8 +3,8 @@
 ### รายการเมนูแบบแบ่งหน้า (200)
 GET {{host}}/menus?page=1&limit=3
 
-### กรองร้านและราคาได้พร้อมกัน (200)
-GET {{host}}/menus?shop=ครัวป้าแดง&maxPrice=60
+### กรองหมวดหมู่และราคาได้พร้อมกัน (200)
+GET {{host}}/menus?category=rice&maxPrice=60
 
 ### ค้นหาชื่ออาหารหรือร้าน (200)
 GET {{host}}/menus/search?q=เส้น
@@ -38,3 +38,21 @@ POST {{host}}/menus
 Content-Type: application/json
 
 {"name":"เมนูทดสอบ","shop":"ร้านทดสอบ","category":"rice","price":50,"spicyLevel":6}
+
+### ข้อมูลผิด: เครื่องดื่มต้องมี spicyLevel เป็น 0 (400)
+POST {{host}}/menus
+Content-Type: application/json
+
+{"name":"ชาเผ็ด","shop":"ร้านทดสอบ","category":"drink","price":50,"spicyLevel":2}
+
+### ข้อมูลผิด: PATCH ว่าง (400)
+PATCH {{host}}/menus/1
+Content-Type: application/json
+
+{}
+
+### ข้อมูลผิด: ส่งเขตข้อมูลส่วนเกิน (400)
+POST {{host}}/menus
+Content-Type: application/json
+
+{"id":99,"name":"เมนูทดสอบ","shop":"ร้านทดสอบ","category":"rice","price":50,"spicyLevel":0}

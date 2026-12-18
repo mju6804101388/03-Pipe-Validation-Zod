@@ -2,7 +2,7 @@ import type { Menu } from './menus.data.js';
 export declare class MenusService {
     private readonly items;
     private nextId;
-    findAll(shop: string | undefined, maxPrice: number | undefined, page: number, limit: number): {
+    findAll(category: string | undefined, maxPrice: number | undefined, page: number, limit: number): {
         data: Menu[];
         meta: {
             page: number;

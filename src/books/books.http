@@ -47,3 +47,24 @@ GET {{host}}/books?page=0
 
 ### ข้อมูลผิด: limit ต้องไม่เกิน 50 (คาดหวัง 400)
 GET {{host}}/books?limit=100
+
+### ข้อมูลผิด: category ไม่อยู่ใน enum (คาดหวัง 400)
+GET {{host}}/books?category=unknown
+
+### ข้อมูลผิด: ส่ง title ว่าง (คาดหวัง 400)
+POST {{host}}/books
+Content-Type: application/json
+
+{"title":"   ","author":"ผู้แต่ง","category":"programming","price":100,"year":2567}
+
+### ข้อมูลผิด: PATCH ว่าง (คาดหวัง 400)
+PATCH {{host}}/books/3
+Content-Type: application/json
+
+{}
+
+### ข้อมูลผิด: ส่ง id เพิ่มมา (คาดหวัง 400)
+POST {{host}}/books
+Content-Type: application/json
+
+{"id":99,"title":"หนังสือทดสอบ","author":"ผู้แต่ง","category":"programming","price":100,"year":2567}

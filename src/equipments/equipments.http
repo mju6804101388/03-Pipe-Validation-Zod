@@ -3,8 +3,8 @@
 ### รายการอุปกรณ์ หน้าแรก (200)
 GET {{host}}/equipments?page=1&limit=3
 
-### กรอง type และ status พร้อมกัน (200)
-GET {{host}}/equipments?type=laptop&status=available
+### กรองตาม category (200)
+GET {{host}}/equipments?category=laptop
 
 ### ค้นหาชื่ออุปกรณ์ (200)
 GET {{host}}/equipments/search?q=กล้อง
@@ -18,7 +18,7 @@ Content-Type: application/json
 
 {
   "name": "เครื่องวัดแสง",
-  "type": "sensor",
+  "category": "sensor",
   "status": "available",
   "pricePerDay": 120,
   "year": 2568
@@ -36,8 +36,8 @@ DELETE {{host}}/equipments/11
 ### ไม่พบอุปกรณ์ (404)
 GET {{host}}/equipments/99
 
-### ข้อมูลผิด: type ไม่ถูกต้อง (400)
-GET {{host}}/equipments?type=tablet
+### ข้อมูลผิด: category ไม่ถูกต้อง (400)
+GET {{host}}/equipments?category=tablet
 
 ### ข้อมูลผิด: pricePerDay เกิน 5000 (400)
 POST {{host}}/equipments
@@ -45,8 +45,39 @@ Content-Type: application/json
 
 {
   "name": "เครื่องมือทดสอบ",
-  "type": "sensor",
+  "category": "sensor",
   "status": "available",
   "pricePerDay": 9999,
+  "year": 2568
+}
+
+### ข้อมูลผิด: status repair แต่ pricePerDay ไม่เป็น 0 (400)
+POST {{host}}/equipments
+Content-Type: application/json
+
+{
+  "name": "กล้องที่ต้องซ่อม",
+  "category": "camera",
+  "status": "repair",
+  "pricePerDay": 100,
+  "year": 2568
+}
+
+### ข้อมูลผิด: PATCH ว่าง (400)
+PATCH {{host}}/equipments/3
+Content-Type: application/json
+
+{}
+
+### ข้อมูลผิด: ส่ง id เพิ่มมา (400)
+POST {{host}}/equipments
+Content-Type: application/json
+
+{
+  "id": 99,
+  "name": "กล้องทดสอบ",
+  "category": "camera",
+  "status": "available",
+  "pricePerDay": 100,
   "year": 2568
 }

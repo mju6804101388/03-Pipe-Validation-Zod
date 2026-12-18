@@ -1,6 +1,6 @@
 export class UpdateEquipmentDto {
     name;
-    type;
+    category;
     status;
     pricePerDay;
     year;

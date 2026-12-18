@@ -1,6 +1,6 @@
 export class CreateEquipmentDto {
     name;
-    type;
+    category;
     status;
     pricePerDay;
     year;
